@@ -15,7 +15,7 @@ RUN CGO_ENABLED=0 go build \
 # The tag stays readable; the digest makes two builds of the same commit
 # reproducible instead of silently picking up a newer base. Dependabot
 # understands digest-pinned FROM lines and will propose refreshes.
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 
 # Redeclared in the final stage so the labels can use them; build arg defaults
 # are the values docker-compose and `docker build .` use.
