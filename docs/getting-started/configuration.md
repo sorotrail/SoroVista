@@ -20,6 +20,10 @@ All configuration is via environment variables. With Docker Compose, set them in
 | `RATE_LIMIT_RPS` | unset (off) | Sustained requests/second per client for `/api`. |
 | `RATE_LIMIT_BURST` | unset (off) | Burst allowance per client for `/api`. |
 | `RATE_LIMIT_TRUSTED_PROXY` | `false` | Trust `X-Forwarded-For` for per-client API rate-limit keys. |
+| `OTEL_ENABLED` | `false` | Enables OpenTelemetry tracing. |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | `http://localhost:4318` | OTLP/HTTP collector endpoint used when tracing is enabled. |
+| `OTEL_SAMPLE_RATE` | `0.1` | Fraction of traces to sample, from `0` to `1`. |
+| `OTEL_SERVICE_NAME` | `sorovista` | Service name reported with exported traces. |
 
 SoroVista validates configuration at startup: if `SOURCE_MODE=rpc` but `DATABASE_URL` is missing, or `SOURCE_MODE=sorotrail` but `SOROTRAIL_URL` is missing, it fails fast with a clear message rather than starting in a broken state.
 
@@ -28,6 +32,15 @@ SoroVista validates configuration at startup: if `SOURCE_MODE=rpc` but `DATABASE
 `RATE_LIMIT_RPS` sets the sustained requests/second allowed per client for `/api`, and `RATE_LIMIT_BURST` sets the maximum instantaneous burst allowance. Set both variables together; setting only one is a configuration error. Leaving both unset disables rate limiting (the default).
 
 Rejected requests receive `429 Too Many Requests` with a `Retry-After` response header.
+
+## Tracing
+
+- `OTEL_ENABLED=false` disables tracing; set it to `true` to export spans.
+- `OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318` sets the OTLP/HTTP collector endpoint.
+- `OTEL_SAMPLE_RATE=0.1` sets the trace sampling fraction from `0` (none) to `1` (all).
+- `OTEL_SERVICE_NAME=sorovista` names this service in exported traces.
+
+See [Tracing](../operations/deployment.md#tracing) for collector setup and operational details.
 
 ## Trusted proxies for API rate limiting
 
