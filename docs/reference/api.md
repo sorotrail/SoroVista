@@ -221,8 +221,8 @@ Both export routes share these parameters and behavior:
 - **Cap:** a single export stops at **100,000 rows**. Narrow the filters or use the JSON API for more history.
 - **CSV:** `text/csv; charset=utf-8` with a header row and the stable columns `id`, `contract_id`, `ledger`, `type`, `tx_hash`, `tx_index`, `op_index`, `in_successful_call`, `topics`, `value`, `ledger_closed_at`, and `created_at`. `topics` and `value` are JSON documents inside one cell.
 - **NDJSON:** `application/x-ndjson`, one annotated event object per line, with no enclosing array or commas.
-- **Download filename:** an `attachment` `Content-Disposition` header. The global export uses `sorovista-events.<format>`; the contract-scoped export uses `sorovista-<contractID>-events.<format>`.
-- **Streaming:** rows are flushed periodically. If the backend fails mid-stream, the response ends with a **truncated file** containing complete rows only and no final marker.
+- **Download filename:** an `attachment` `Content-Disposition` header. The global export uses `sorovista-events.<format>`; the contract-scoped export uses `sorovista-<contractID>-events.<format>`. Exports also send `Cache-Control: no-store` and `X-Content-Type-Options: nosniff`.
+- **Streaming:** rows are flushed periodically. Once the first byte is written the status code is committed, so if the backend fails mid-stream the response cannot change to an error status; it ends with a **truncated file** containing complete rows only and no final marker.
 - **Upstream mode:** exports work against SoroTrail too, but a large export costs many upstream requests. Prefer a ledger range or a contract scope for large exports.
 
 ## Event responses and the token annotation

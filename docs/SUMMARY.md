@@ -21,6 +21,7 @@
 ## Reference
 
 * [REST API](reference/api.md)
+* [Metrics](reference/metrics.md)
 * [Data model](reference/data-model.md)
 * [SEP-41 token annotation](reference/token-events.md)
 
