@@ -17,7 +17,7 @@ Runs standalone mode with its bundled Postgres by default. The UI and API are se
 
 ## From source
 
-Requirements: Go 1.22+, and — for standalone mode — a reachable Postgres 14+ instance.
+Requirements: Go 1.26.12 or later (the `go` directive in `go.mod` is the source of truth for the minimum version), and — for standalone mode — a reachable Postgres 14+ instance.
 
 **Example:** Build and run SoroVista in standalone mode:
 

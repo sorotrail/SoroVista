@@ -17,6 +17,7 @@ All configuration is via environment variables. With Docker Compose, set them in
 | `EVENT_RETENTION` | unset (keep forever) | **Delete** stored events older than this duration, measured against `ledger_closed_at`. Examples: `720h` (30 days), `2160h` (90 days). Unset keeps everything. Standalone mode only. |
 | `HTTP_ADDR` | `:8080` | Listen address for the UI and API. |
 | `LOG_LEVEL` | `info` | `debug`, `info`, `warn`, or `error`. |
+| `CORS_ALLOWED_ORIGINS` | (empty) | Comma-separated browser Origins allowed to call the API cross-origin. Empty (the default) disables CORS; same-origin pages, including SoroVista's own UI, never need it. See [Deployment](../operations/deployment.md) for production guidance. |
 | `RATE_LIMIT_RPS` | unset (off) | Sustained requests/second per client for `/api`. |
 | `RATE_LIMIT_BURST` | unset (off) | Burst allowance per client for `/api`. |
 | `RATE_LIMIT_TRUSTED_PROXY` | `false` | Trust `X-Forwarded-For` for per-client API rate-limit keys. |
