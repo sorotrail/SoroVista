@@ -313,7 +313,13 @@ curl -s localhost:8080/api/events/0016880389704384512-0000000003
 
 ### `GET /api/contracts/{id}/stats`
 
-One contract's totals and event-type breakdown.
+One contract's totals and event-type breakdown. Use an `id` from the
+`GET /api/contracts` response above, not an event ID:
+
+```sh
+contract_id=CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC
+curl -fsS "http://localhost:8080/api/contracts/${contract_id}/stats"
+```
 
 ### `GET /api/stats`
 
